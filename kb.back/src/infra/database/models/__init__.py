@@ -7,6 +7,7 @@ from .articles import ArticleOrm, ArticleRevisionOrm
 from .collections import CollectionOrm, CollectionPlacementOrm
 from .indexing import EmbeddingOrm, ImageAnalysisOrm, IndexCheckpointOrm
 from .knowledge_gaps import GapSignalOrm, KnowledgeGapOrm, KnowledgeGapSignalOrm
+from .source_import import SourceScanOrm
 from .space import SpaceOrm
 
 __all__ = [
@@ -25,5 +26,6 @@ __all__ = [
     "KnowledgeGapOrm",
     "KnowledgeGapSignalOrm",
     "OutboxMessageOrm",
+    "SourceScanOrm",
     "SpaceOrm",
 ]
