@@ -4,9 +4,10 @@ from fastapi import APIRouter
 
 from src.api.dependencies.auth import CurrentAdmin
 from src.api.dependencies.db import DBSession
-from src.api.dependencies.source_import import SourceScannerDep, SourceScanRepositoryDep
+from src.api.dependencies.source_import import PdfPreviewerDep, SourceScannerDep, SourceScanRepositoryDep
 from src.application import source_import_scans as scans
 from src.application.source_import import ScanRequest
+from src.application.source_import_preview import PdfPreview, PdfPreviewRequest, preview_pdf
 
 router = APIRouter(prefix="/source-import", tags=["Source import"])
 
@@ -41,4 +42,23 @@ async def get_scan(
         auth,
         organization_id=scanner.config.organization_id,
         repository=repository,
+    )
+
+
+@router.post("/scans/{scan_id}/preview", response_model=PdfPreview)
+async def preview(
+    scan_id: UUID,
+    dto: PdfPreviewRequest,
+    auth: CurrentAdmin,
+    scanner: SourceScannerDep,
+    repository: SourceScanRepositoryDep,
+    previewer: PdfPreviewerDep,
+) -> PdfPreview:
+    return await preview_pdf(
+        scan_id,
+        dto,
+        auth,
+        organization_id=scanner.config.organization_id,
+        repository=repository,
+        previewer=previewer,
     )
